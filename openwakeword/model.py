@@ -420,7 +420,7 @@ class Model():
         # Iterate through clip, getting predictions
         predictions = []
         step_size = chunk_size
-        for i in range(0, data.shape[0]-step_size, step_size):
+        for i in range(0, data.shape[0]-step_size+1, step_size):
             predictions.append(self.predict(data[i:i+step_size], **kwargs))
 
         return predictions
@@ -459,7 +459,7 @@ class Model():
         # Iterate through clip, getting predictions
         positive_data = defaultdict(list)
         step_size = 1280
-        for i in range(0, data.shape[0]-step_size, step_size):
+        for i in range(0, data.shape[0]-step_size+1, step_size):
             predictions = self.predict(data[i:i+step_size], **kwargs)
             for lbl in predictions.keys():
                 if predictions[lbl] >= threshold:
