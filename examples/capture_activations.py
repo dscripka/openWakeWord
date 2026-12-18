@@ -68,7 +68,6 @@ parser.add_argument(
     default=False,
     required=False
 )
-parser=argparse.ArgumentParser()
 parser.add_argument(
     "--chunk_size",
     help="How much audio (in number of 16khz samples) to predict on at once",
